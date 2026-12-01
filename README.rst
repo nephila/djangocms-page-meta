@@ -6,7 +6,7 @@ djangocms-page-meta
 
 Meta tag information for django CMS 3 pages
 
-Python: 3.9, 3.10, 3.11
+Python: 3.11
 
 Django: 3.2, 4.1, 4.2
 
