@@ -78,9 +78,9 @@ class ToolbarTest(BaseTest):
         page_menu = toolbar.menus["page"]
         meta_menu = page_menu.find_items(SubMenu, name=force_str(PAGE_META_MENU_TITLE))[0].item
         self.assertEqual(
-            len(meta_menu.find_items(ModalItem, name="{}...".format(force_str(PAGE_META_DEFAULT_META_IMAGE_TITLE)))), 1
+            len(meta_menu.find_items(ModalItem, name=f"{force_str(PAGE_META_DEFAULT_META_IMAGE_TITLE)}...")), 1
         )
-        self.assertEqual(len(meta_menu.find_items(ModalItem, name="{}...".format(force_str(PAGE_META_ITEM_TITLE)))), 1)
+        self.assertEqual(len(meta_menu.find_items(ModalItem, name=f"{force_str(PAGE_META_ITEM_TITLE)}...")), 1)
 
     @override_settings(CMS_PERMISSION=True)
     def test_perm_permissions(self):
@@ -133,13 +133,9 @@ class ToolbarTest(BaseTest):
             toolbar.get_left_items()
             page_menu = toolbar.menus["page"]
             meta_menu = page_menu.find_items(SubMenu, name=force_str(PAGE_META_MENU_TITLE))[0].item
+            self.assertEqual(len(meta_menu.find_items(ModalItem, name=f"{force_str(PAGE_META_ITEM_TITLE)}...")), 1)
             self.assertEqual(
-                len(meta_menu.find_items(ModalItem, name="{}...".format(force_str(PAGE_META_ITEM_TITLE)))), 1
-            )
-            self.assertEqual(
-                len(
-                    meta_menu.find_items(ModalItem, name="{}...".format(force_str(PAGE_META_DEFAULT_META_IMAGE_TITLE)))
-                ),
+                len(meta_menu.find_items(ModalItem, name=f"{force_str(PAGE_META_DEFAULT_META_IMAGE_TITLE)}...")),
                 1,
             )
             self.assertEqual(len(meta_menu.find_items(ModalItem)), len(NEW_CMS_LANGS[1]) + 2)
@@ -159,9 +155,9 @@ class ToolbarTest(BaseTest):
         toolbar.get_left_items()
         page_menu = toolbar.menus["page"]
         meta_menu = page_menu.find_items(SubMenu, name=force_str(PAGE_META_MENU_TITLE))[0].item
-        pagemeta_menu = meta_menu.find_items(ModalItem, name="{}...".format(force_str(PAGE_META_ITEM_TITLE)))
+        pagemeta_menu = meta_menu.find_items(ModalItem, name=f"{force_str(PAGE_META_ITEM_TITLE)}...")
         defaultmetaimage_menu = meta_menu.find_items(
-            ModalItem, name="{}...".format(force_str(PAGE_META_DEFAULT_META_IMAGE_TITLE))
+            ModalItem, name=f"{force_str(PAGE_META_DEFAULT_META_IMAGE_TITLE)}..."
         )
         self.assertEqual(len(pagemeta_menu), 1)
         self.assertEqual(len(defaultmetaimage_menu), 1)
