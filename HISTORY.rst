@@ -6,6 +6,23 @@ History
 
 .. towncrier release notes start
 
+1.4.6 (2026-12-04)
+==================
+
+Features
+--------
+
+- Drop support for Python < 3.11 (#282)
+- Add support for Django 5.2 and Python 3.12 / 3.13 (#284)
+
+
+Bugfixes
+--------
+
+- Fix missing dependencies for docs building (#252)
+- Pin ruff version to 0.15.22 (#274)
+
+
 1.4.5 (2025-01-14)
 ==================
 
