@@ -1,5 +1,5 @@
 -e .[docs]
-coverage>5
+coverage>=7.18.0
 coveralls>2
 mock>=1.0.1
 django-app-helper>=2.0.0
